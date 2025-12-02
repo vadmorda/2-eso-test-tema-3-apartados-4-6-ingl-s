@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Single Test – Culture, Royal Power and the Crisis of the 14th Century</title>
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+            "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 0% 0%, #38bdf8 0, transparent 45%),
+                    radial-gradient(circle at 100% 100%, #a855f7 0, transparent 45%),
+                    radial-gradient(circle at 0% 100%, #22c55e 0, transparent 40%),
+                    #020617;
+        color: #0f172a;
+    }
+
+    .shell {
+        width: 100%;
+        max-width: 900px;
+        padding: 20px;
+    }
+
+    .card {
+        position: relative;
+        background: rgba(15, 23, 42, 0.82);
+        border-radius: 24px;
+        padding: 24px 26px 22px;
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        backdrop-filter: blur(18px);
+        color: #e5e7eb;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 55%),
+                    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.18), transparent 55%);
+        opacity: 0.9;
+        pointer-events: none;
+    }
+
+    .card-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    h1 {
+        margin: 0 0 3px;
+        text-align: center;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #f9fafb;
+    }
+
+    .tagline {
+        text-align:center;
+        font-size:0.9rem;
+        color:#9ca3af;
+        margin-bottom:16px;
+    }
+
+    .pill-row {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:8px;
+        margin-bottom:14px;
+        font-size:0.8rem;
+        color:#9ca3af;
+    }
+    .pill {
+        padding:5px 11px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.6);
+        background:rgba(15,23,42,0.8);
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+    }
+    .pill span.dot {
+        display:inline-block;
+        width:7px;
+        height:7px;
+        border-radius:50%;
+        background:#22c55e;
+    }
+
+    .progress-wrap { margin-bottom:10px; }
+    .progress-bar-bg {
+        width:100%;
+        height:9px;
+        border-radius:999px;
+        background:rgba(15,23,42,0.9);
+        border:1px solid rgba(55,65,81,0.9);
+        overflow:hidden;
+    }
+    .progress-bar-fill {
+        height:100%;
+        width:0%;
+        border-radius:999px;
+        background:linear-gradient(90deg,#22c55e,#38bdf8,#a855f7);
+        box-shadow:0 0 8px rgba(56,189,248,0.8);
+        transition:width 0.28s ease;
+    }
+    .progress-label {
+        margin-top:4px;
+        font-size:0.78rem;
+        text-align:right;
+        color:#9ca3af;
+    }
+
+    .question-block { margin-top:12px; }
+
+    .question-text { 
+        margin-bottom:12px;
+        font-size:1.02rem;
+        font-weight:600;
+        color:#e5e7eb;
+    }
+
+    .options { margin-top:10px; }
+
+    .option {
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.5);
+        padding:9px 11px 8px;
+        margin-bottom:8px;
+        display:flex;
+        align-items:flex-start;
+        gap:8px;
+        cursor:pointer;
+        background:radial-gradient(circle at 0 0,rgba(148,163,184,0.18),transparent 60%);
+        transition:border-color 0.15s ease,transform 0.05s ease,background 0.15s ease;
+    }
+    .option:hover {
+        border-color:#38bdf8;
+        transform:translateY(-1px);
+        background:radial-gradient(circle at 0 0,rgba(56,189,248,0.22),transparent 65%);
+    }
+    .option input {
+        margin-top:4px;
+        accent-color:#38bdf8;
+        cursor:pointer;
+    }
+    .option-text { font-size:0.95rem; color:#e5e7eb; }
+
+    .short-answer {
+        width:100%;
+        margin-top:8px;
+        padding:10px 12px;
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:rgba(15,23,42,0.8);
+        color:#e5e7eb;
+        font-size:0.97rem;
+        outline:none;
+        transition:border-color 0.15s ease,box-shadow 0.15s ease,background 0.15s ease;
+    }
+    .short-answer::placeholder { color:#6b7280; }
+    .short-answer:focus {
+        border-color:#38bdf8;
+        box-shadow:0 0 0 1px rgba(56,189,248,0.55);
+        background:rgba(15,23,42,0.95);
+    }
+
+    .nav-row {
+        margin-top:18px;
+        display:flex;
+        justify-content:space-between;
+        gap:8px;
+    }
+
+    .btn {
+        border-radius:999px;
+        border:none;
+        padding:9px 18px;
+        font-size:0.92rem;
+        font-weight:500;
+        cursor:pointer;
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+        transition:transform 0.07s ease,box-shadow 0.2s ease,background 0.15s ease,color 0.15s ease;
+        white-space:nowrap;
+    }
+
+    .btn-primary {
+        background:linear-gradient(135deg,#38bdf8,#6366f1);
+        color:#0f172a;
+        box-shadow:0 14px 30px rgba(56,189,248,0.45);
+    }
+    .btn-primary:hover {
+        transform:translateY(-1px);
+        box-shadow:0 18px 40px rgba(56,189,248,0.6);
+        background:linear-gradient(135deg,#22c55e,#6366f1);
+    }
+
+    .btn-ghost {
+        background:transparent;
+        color:#e5e7eb;
+        border:1px solid rgba(148,163,184,0.7);
+    }
+    .btn-ghost:hover {
+        background:rgba(15,23,42,0.85);
+        transform:translateY(-1px);
+    }
+
+    .btn:disabled {
+        opacity:0.4;
+        cursor:default;
+        transform:none;
+        box-shadow:none;
+    }
+
+    .hint {
+        margin-top:6px;
+        font-size:0.78rem;
+        color:#9ca3af;
+    }
+
+    .hidden { display:none; }
+
+    #result-card h2 { font-size:1.3rem; }
+
+    .summary {
+        margin-top:10px;
+        font-size:0.96rem;
+        color:#e5e7eb;
+    }
+    .summary strong { color:#a5b4fc; }
+
+    .list-fails {
+        margin-top:12px;
+        max-height:220px;
+        overflow-y:auto;
+        padding-right:6px;
+        font-size:0.9rem;
+        color:#e5e7eb;
+    }
+    .list-fails li {
+        margin-bottom:8px;
+        padding-bottom:6px;
+        border-bottom:1px dashed rgba(148,163,184,0.45);
+    }
+
+    .retry-row {
+        margin-top:16px;
+        text-align:center;
+    }
+
+    @media (max-width:640px){
+        .card{padding:18px 16px 16px;border-radius:18px;}
+        h1{font-size:1.2rem;}
+        .nav-row{flex-direction:column-reverse;}
+        .btn{width:100%;justify-content:center;}
+        .progress-label{text-align:left;}
+    }
+</style>
+</head>
+<body>
+<div class="shell">
+
+    <!-- TEST CARD -->
+    <div id="test-card" class="card">
+        <div class="card-inner">
+            <h1>Single Test · Culture, Royal Power and the Crisis of the 14th Century</h1>
+            <div class="tagline">Unit 3 · Geography and History · 2nd Year ESO</div>
+
+            <div class="pill-row">
+                <div class="pill">
+                    <span class="dot"></span>
+                    <span>Blocks 4, 5 and 6</span>
+                </div>
+                <div class="pill">
+                    <span>Practice mode</span>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-bar-bg">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+                <div id="progress-label" class="progress-label"></div>
+            </div>
+
+            <div id="question-container" class="question-block"></div>
+        </div>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div id="result-card" class="card hidden">
+        <div class="card-inner" id="result-content"></div>
+    </div>
+</div>
+
+<script>
+// -------------------------------------------------
+// COMBINED QUESTIONS TESTS 4, 5 and 6 (ENGLISH VERSION)
+// -------------------------------------------------
+const preguntas = [
+    // ====== TEST 4 – Cultural transformation in medieval cities (15) ======
+    {
+        tipo: "multi",
+        texto: "Between which centuries did monasteries lose their cultural monopoly?",
+        opciones: [
+            "Between the 11th and 13th centuries",
+            "Between the 14th and 15th centuries",
+            "Between the 8th and 9th centuries"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "Why did monarchs need educated people?",
+        opciones: [
+            "To govern and administer their kingdoms",
+            "To work only in the countryside",
+            "To build city walls"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "Which type of schools depended on the bishop?",
+        opciones: [
+            "Municipal schools",
+            "Cathedral or chapter schools",
+            "Military schools"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "What was the name of the association of masters and students that gave rise to universities?",
+        opciones: [
+            "A guild",
+            "A universitas (university)",
+            "A parish"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Who directed the medieval university?",
+        opciones: [
+            "The mayor",
+            "The rector",
+            "The feudal lord"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which of these was one of the medieval university faculties?",
+        opciones: [
+            "Liberal Arts",
+            "Industrial Engineering",
+            "Tourism"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What was the *lectio* in university classes?",
+        opciones: [
+            "A debate among students",
+            "The reading and explanation of the text by the master",
+            "A final oral exam"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which degree allowed someone to become a university master?",
+        opciones: [
+            "Bachelor",
+            "Licentiate",
+            "Doctor"
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        texto: "Which medieval philosopher tried to reconcile faith and reason?",
+        opciones: [
+            "Thomas Aquinas",
+            "Julius Caesar",
+            "Charlemagne"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "Who entertained the people with music, stories and acrobatics?",
+        opciones: [
+            "The minstrels",
+            "Kings",
+            "Peasants"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the institution that originated as a guild of masters and students.",
+        respuesta: "university"
+    },
+    {
+        tipo: "corta",
+        texto: "What was the basic faculty where grammar, logic and arithmetic were studied?",
+        respuesta: "Liberal Arts"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the highest university degree.",
+        respuesta: "doctor"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the philosopher who tried to reconcile faith and reason.",
+        respuesta: "Thomas Aquinas"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the travelling entertainers who told stories and sang.",
+        respuesta: "minstrels"
+    },
+
+    // ====== TEST 5 – The strengthening of royal power (15) ======
+    {
+        tipo: "multi",
+        texto: "From which century did monarchs begin to strengthen their power against feudal nobles?",
+        opciones: [
+            "From the 10th century",
+            "From the 12th century",
+            "From the 15th century"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which social group supported kings in exchange for charters and privileges?",
+        opciones: [
+            "The urban bourgeoisie",
+            "Serfs",
+            "Slaves"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What did monarchs use new taxes for?",
+        opciones: [
+            "To create their own armies",
+            "Only to build cathedrals",
+            "To give land to all nobles"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What role did jurists trained in universities play?",
+        opciones: [
+            "They defended Roman law, favourable to royal authority",
+            "They opposed all written law",
+            "They only wrote religious books"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What were medieval Cortes or Parliaments?",
+        opciones: [
+            "Assemblies convened by the king to request taxes and support",
+            "City markets",
+            "Bodies that elected the pope"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "Who participated in medieval Cortes?",
+        opciones: [
+            "The king, the nobility, the clergy and representatives of the towns",
+            "Only peasants and artisans",
+            "Only the king and peasants"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "Which monarchies became major kingdoms at this time?",
+        opciones: [
+            "France, England, Portugal, Castile and Aragon",
+            "China, India and Japan",
+            "Only Castile and León"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What was the Hundred Years’ War?",
+        opciones: [
+            "A war between France and England over succession to the throne",
+            "A war between Castile and Aragon",
+            "A conflict between Italian cities"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "Who stood out in the Hundred Years’ War?",
+        opciones: [
+            "Joan of Arc",
+            "Christopher Columbus",
+            "Charles V"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What was the Western Schism?",
+        opciones: [
+            "A religious conflict with up to three popes at the same time",
+            "The definitive division of the Roman Empire",
+            "A war between France and Castile"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the medieval assembly that approved new taxes.",
+        respuesta: "Cortes"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the long war between France and England.",
+        respuesta: "Hundred Years’ War"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the French girl who stood out in the Hundred Years’ War.",
+        respuesta: "Joan of Arc"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the religious conflict with several popes at once.",
+        respuesta: "Western Schism"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of one of the great kingdoms: France, England, Portugal, Castile or Aragon.",
+        respuesta: "France"
+    },
+
+    // ====== TEST 6 – The Crisis of the 14th Century (15) ======
+    {
+        tipo: "multi",
+        texto: "When did agricultural production in Europe begin to stagnate?",
+        opciones: [
+            "At the end of the 13th century",
+            "At the beginning of the 11th century",
+            "At the end of the 15th century"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What was one cause of the exhaustion of farmland?",
+        opciones: [
+            "The total abandonment of the countryside",
+            "Intensive exploitation to feed a growing population",
+            "Permanent frosts"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which climatic phenomenon worsened the agricultural crisis in the first half of the 14th century?",
+        opciones: [
+            "Extreme droughts",
+            "Heavy rains and floods",
+            "Constant volcanic eruptions"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "What was one consequence of the agricultural crisis?",
+        opciones: [
+            "A general fall in prices",
+            "Supply shortages and hunger",
+            "An increase in exports"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which 14th-century war further worsened the situation in Europe?",
+        opciones: [
+            "The Hundred Years’ War",
+            "The Wars of the Roses",
+            "The Crusades"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What caused the increase in taxes during the crisis?",
+        opciones: [
+            "The fall in prices",
+            "The need to finance wars and compensate agricultural losses",
+            "The construction of new cathedrals"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which peasant revolts broke out in France during this crisis?",
+        opciones: [
+            "The Irmandiño wars",
+            "The Jacqueries",
+            "The Comunero uprising"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Between which years did the Black Death spread across Europe?",
+        opciones: [
+            "Between 1200 and 1205",
+            "Between 1347 and 1352",
+            "Between 1400 and 1450"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which was NOT a cause of the rapid spread of the plague in cities?",
+        opciones: [
+            "High population density",
+            "Poor hygienic conditions",
+            "The use of modern vaccines"
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        texto: "Which group was unjustly persecuted and accused of causing the plague?",
+        opciones: [
+            "Peasants",
+            "Jewish communities",
+            "Italian merchants"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the great epidemic that struck Europe in the 14th century.",
+        respuesta: "Black Death"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the long war that worsened the crisis (France and England).",
+        respuesta: "Hundred Years’ War"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of a peasant revolt in France.",
+        respuesta: "Jacqueries"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the peasant revolts in Galicia.",
+        respuesta: "Irmandiño Wars"
+    },
+    {
+        tipo: "corta",
+        texto: "From which continent did the Black Death reach Europe?",
+        respuesta: "Asia"
+    }
+];
+
+// -----------------------------
+// RANDOM ORDER
+// -----------------------------
+let orden = [...preguntas.keys()];
+
+function barajar(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+barajar(orden);
+
+let indice = 0; 
+let respuestasUsuario = new Array(preguntas.length).fill(null);
+
+function actualizarProgreso() {
+    const barra = document.getElementById("progress-bar");
+    const label = document.getElementById("progress-label");
+    const porcentaje = ((indice + 1) / preguntas.length) * 100;
+    barra.style.width = porcentaje + "%";
+    label.textContent = `Question ${indice + 1} of ${preguntas.length}`;
+}
+
+// text normalization
+function normalizarTexto(str) {
+    return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+function renderPregunta() {
+    const cont = document.getElementById("question-container");
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    actualizarProgreso();
+
+    let html = `
+        <div class="question-text">
+            ${q.texto}
+        </div>
+    `;
+
+    if (q.tipo === "multi") {
+        html += `<div class="options">`;
+        const respGuardada = respuestasUsuario[idxPregunta];
+        q.opciones.forEach((op, iOp) => {
+            const checked = respGuardada === iOp ? "checked" : "";
+            html += `
+                <label class="option">
+                    <input type="radio" name="resp" value="${iOp}" ${checked}>
+                    <div class="option-text">
+                        ${op}
+                    </div>
+                </label>
+            `;
+        });
+        html += `</div>`;
+    } else {
+        const valor = respuestasUsuario[idxPregunta] ?? "";
+        html += `
+            <input
+                id="short-answer"
+                class="short-answer"
+                type="text"
+                value="${valor}"
+                placeholder="Write your answer"
+            >
+            <div class="hint">1–2 words are enough</div>
+        `;
+    }
+
+    html += `
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="anterior()" ${indice === 0 ? "disabled" : ""}>
+                ◀ Back
+            </button>
+            <button class="btn btn-primary" onclick="siguiente()">
+                ${indice === preguntas.length - 1 ? "Finish test" : "Next ▶"}
+            </button>
+        </div>
+    `;
+
+    cont.innerHTML = html;
+}
+
+function guardarRespuestaActual() {
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    if (q.tipo === "multi") {
+        const marcada = document.querySelector("input[name='resp']:checked");
+        if (!marcada) return false;
+        respuestasUsuario[idxPregunta] = parseInt(marcada.value);
+        return true;
+    } else {
+        const input = document.getElementById("short-answer");
+        if (!input) return false;
+        const valor = input.value.trim();
+        if (valor === "") return false;
+        respuestasUsuario[idxPregunta] = valor;
+        return true;
+    }
+}
+
+function siguiente() {
+    if (!guardarRespuestaActual()) {
+        return;
+    }
+    indice++;
+    if (indice >= preguntas.length) {
+        mostrarResultados();
+    } else {
+        renderPregunta();
+    }
+}
+
+function anterior() {
+    if (indice === 0) return;
+    indice--;
+    renderPregunta();
+}
+
+function mostrarResultados() {
+    const testCard = document.getElementById("test-card");
+    const resultCard = document.getElementById("result-card");
+    const resultContent = document.getElementById("result-content");
+
+    testCard.classList.add("hidden");
+    resultCard.classList.remove("hidden");
+
+    let correctas = 0;
+    const fallos = [];
+
+    preguntas.forEach((q, idx) => {
+        const resp = respuestasUsuario[idx];
+        if (resp === null) {
+            fallos.push(q);
+            return;
+        }
+        if (q.tipo === "multi") {
+            if (resp === q.correcta) correctas++;
+            else fallos.push(q);
+        } else {
+            const esperado = normalizarTexto(q.respuesta);
+            const dado = normalizarTexto(String(resp));
+            if (dado === esperado) {
+                correctas++;
+            } else {
+                fallos.push(q);
+            }
+        }
+    });
+
+    const total = preguntas.length;
+    const errores = total - correctas;
+
+    let html = `
+        <h2>Test Results</h2>
+        <div class="summary">
+            ✅ Correct: <strong>${correctas}</strong><br>
+            ❌ Incorrect: <strong>${errores}</strong>
+        </div>
+    `;
+
+    if (fallos.length > 0) {
+        html += `<div class="summary" style="margin-top:10px;">
+            Questions you should review:
+        </div>
+        <ul class="list-fails">
+        `;
+        fallos.forEach(q => {
+            html += `
+                <li>
+                    ${q.texto}
+                </li>
+            `;
+        });
+        html += `</ul>`;
+    }
+
+    html += `
+        <div class="retry-row">
+            <button class="btn btn-primary" onclick="location.reload()">
+                🔁 Take the test again
+            </button>
+        </div>
+    `;
+
+    resultContent.innerHTML = html;
+}
+
+// Start
+renderPregunta();
+</script>
+</body>
+</html>
